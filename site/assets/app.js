@@ -1,6 +1,5 @@
 import { html, renderInto, resetActions, runAction } from "./lib/dom.js"
 import { resetPage } from "./lib/store.js"
-import { syncModels } from "./components/Head3D.js"
 import { Footer, Header } from "./components/Shell.js"
 import Landing from "./pages/Landing.js"
 import Simulator from "./pages/Simulator.js"
@@ -76,9 +75,6 @@ function render() {
     modalTrigger = null
   }
 
-  syncModels(root, (host, yaw) => {
-    if (runAction(host, "yaw", yaw)) render()
-  })
 }
 
 for (const type of ["click", "input", "submit"]) {
