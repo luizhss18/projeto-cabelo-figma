@@ -20,7 +20,6 @@ import {
   TEXTURES,
   colorName,
   cutName,
-  faceName,
   textureName,
 } from "../lib/data.js"
 
@@ -101,7 +100,7 @@ export default function Simulator() {
 
       <div class="min-h-0 flex-1 overflow-y-auto px-5 py-5">
         ${tab === "corte" && html`<div class="grid grid-cols-2 gap-3">
-          ${CUTS.map((cut) => html`<button${attr("onClick", () => set({ cut: cut.id, length: cut.length }))}${attr("aria-pressed", hair.cut === cut.id)} class=${cx("rounded-2xl border p-4 text-left transition", hair.cut === cut.id ? "border-violet bg-violet/5 ring-2 ring-violet/10" : "border-ink/10 hover:border-ink/25")}>
+          ${CUTS.map((cut) => html`<button${attr("onClick", () => set({ cut: cut.id, length: cut.length }))}${attr("aria-pressed", hair.cut === cut.id)}${attr("class", cx("rounded-2xl border p-4 text-left transition", hair.cut === cut.id ? "border-violet bg-violet/5 ring-2 ring-violet/10" : "border-ink/10 hover:border-ink/25"))}>
             <span class="flex items-center justify-between gap-2 text-sm font-semibold">${cut.name}${hair.cut === cut.id ? Check({ size: 15 }) : ""}</span>
             <span class="mt-1 block text-xs text-ink/50">${cut.desc}</span>
           </button>`)}
@@ -110,7 +109,7 @@ export default function Simulator() {
         ${tab === "comprimento" && html`<div>
           <p class="text-sm leading-6 text-ink/55">Selecione o comprimento desejado para registrar na sua ficha.</p>
           <input type="range"${attr("min", 0)}${attr("max", 4)}${attr("step", 1)}${attr("value", hair.length)}${attr("onChange", (event) => set({ length: Number(event.target.value) }))} aria-label="Comprimento do cabelo" class="mt-7 w-full accent-violet">
-          <div class="mt-2 grid grid-cols-5 gap-1 text-center font-mono text-[9px] uppercase text-ink/45">${LENGTHS.map((length, index) => html`<button${attr("onClick", () => set({ length: index }))} class=${cx("rounded-lg px-1 py-2", hair.length === index ? "bg-violet/10 font-bold text-violet" : "hover:bg-ink/5")}>${length}</button>`)}</div>
+          <div class="mt-2 grid grid-cols-5 gap-1 text-center font-mono text-[9px] uppercase text-ink/45">${LENGTHS.map((length, index) => html`<button${attr("onClick", () => set({ length: index }))}${attr("class", cx("rounded-lg px-1 py-2", hair.length === index ? "bg-violet/10 font-bold text-violet" : "hover:bg-ink/5"))}>${length}</button>`)}</div>
         </div>`}
 
         ${tab === "cor" && html`<div class="space-y-6">
@@ -119,7 +118,7 @@ export default function Simulator() {
             <div class="grid grid-cols-3 gap-3">
               ${COLORS.filter((color) => color.group === group).map((color) => {
                 const selected = hair.color === color.hex
-                return html`<button${attr("onClick", () => set({ color: color.hex }))}${attr("aria-pressed", selected)} class=${cx("rounded-2xl border p-2 text-left transition", selected ? "border-violet ring-2 ring-violet/15" : "border-ink/10 hover:border-ink/25")}>
+                return html`<button${attr("onClick", () => set({ color: color.hex }))}${attr("aria-pressed", selected)}${attr("class", cx("rounded-2xl border p-2 text-left transition", selected ? "border-violet ring-2 ring-violet/15" : "border-ink/10 hover:border-ink/25"))}>
                   <span class="relative block h-12 rounded-xl" ${attr("style", { background: color.hex })}>${selected ? html`<span class="absolute right-1.5 top-1.5 grid size-5 place-items-center rounded-full bg-white text-violet">${Check({ size: 12 })}</span>` : ""}</span>
                   <span class="mt-2 block text-[11px] font-medium">${color.name}</span>
                 </button>`
@@ -133,13 +132,13 @@ export default function Simulator() {
         </div>`}
 
         ${tab === "textura" && html`<div class="grid grid-cols-2 gap-3">
-          ${TEXTURES.map((texture) => html`<button${attr("onClick", () => set({ texture: texture.id }))}${attr("aria-pressed", hair.texture === texture.id)} class=${cx("rounded-2xl border p-4 text-left transition", hair.texture === texture.id ? "border-violet bg-violet/5 ring-2 ring-violet/10" : "border-ink/10 hover:border-ink/25")}>
+          ${TEXTURES.map((texture) => html`<button${attr("onClick", () => set({ texture: texture.id }))}${attr("aria-pressed", hair.texture === texture.id)}${attr("class", cx("rounded-2xl border p-4 text-left transition", hair.texture === texture.id ? "border-violet bg-violet/5 ring-2 ring-violet/10" : "border-ink/10 hover:border-ink/25"))}>
             <span class="block text-sm font-semibold">${texture.name}</span><span class="mt-1 block text-xs text-ink/50">${texture.desc}</span>
           </button>`)}
         </div>`}
 
         ${tab === "estilo" && html`<div class="grid grid-cols-2 gap-3">
-          ${STYLES.map((style) => html`<button${attr("onClick", () => set({ style: style.id }))}${attr("aria-pressed", hair.style === style.id)} class=${cx("rounded-2xl border p-4 text-left transition", hair.style === style.id ? "border-violet bg-violet/5 ring-2 ring-violet/10" : "border-ink/10 hover:border-ink/25")}>
+          ${STYLES.map((style) => html`<button${attr("onClick", () => set({ style: style.id }))}${attr("aria-pressed", hair.style === style.id)}${attr("class", cx("rounded-2xl border p-4 text-left transition", hair.style === style.id ? "border-violet bg-violet/5 ring-2 ring-violet/10" : "border-ink/10 hover:border-ink/25"))}>
             <span class="block text-sm font-semibold">${style.name}</span><span class="mt-1 block text-xs text-ink/50">${style.desc}</span>
           </button>`)}
         </div>`}
