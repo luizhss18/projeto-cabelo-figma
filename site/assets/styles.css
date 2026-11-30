@@ -3636,3 +3636,31 @@ button, a {
 .model-canvas.is-dragging {
   cursor: grabbing;
 }
+
+
+/* Simulador 2D: fotografia de referência e layout responsivo. */
+.sim2d-photo-frame {
+  width: 100%;
+  max-height: 760px;
+}
+.sim2d-photo {
+  width: 100%;
+  height: min(58vh, 620px);
+  min-height: 320px;
+  object-fit: contain;
+  background: #fff;
+}
+@media (max-width: 1023px) {
+  .sim2d-photo {
+    height: min(58vh, 560px);
+  }
+}
+@media (max-width: 640px) {
+  .sim2d-preview {
+    min-height: 0;
+  }
+  .sim2d-photo {
+    height: 390px;
+    min-height: 0;
+  }
+}
