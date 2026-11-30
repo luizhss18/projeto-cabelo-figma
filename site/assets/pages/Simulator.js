@@ -24,8 +24,7 @@ import {
   textureName,
 } from "../lib/data.js"
 
-const IMAGE_BASE =
-  "https://raw.githubusercontent.com/luizhss18/PROJETO_INTEGRADOR_FINAL/main/img/"
+const IMAGE_BASE = "/assets/images/simulator/"
 const CUT_IMAGES = {
   curto: "curto.png",
   medio: "medio.png",
